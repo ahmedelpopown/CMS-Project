@@ -7,16 +7,8 @@
 @endpush
 
 @section('content')
-<section class="LandingPage col-12">
-    <section class="landing col-12">
-        <div class="col-6">
-            <span class="title">
-                <h1>Categories</h1>
-            </span>
-        </div>
-    </section>
-</section>
-<main class="container col-10">
+@include('site.layout.landing', ['title' => 'Categories'])
+<main class="container col-12 col-lg-10">
     <section class="contetn col-12">
         <div class="gallery-container">
             @foreach ($categories as $category )

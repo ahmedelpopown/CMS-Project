@@ -28,4 +28,6 @@
     <link rel="stylesheet" href="{{asset('dashboard/plugins/daterangepicker/daterangepicker.css')}}">
     <!-- summernote -->
     <link rel="stylesheet" href="{{asset('dashboard/plugins/summernote/summernote-bs4.min.css')}}">
+    <!-- responsive -->
+    <link rel="stylesheet" href="{{asset('dashboard/dist/css/responsive.css')}}">
 </head>
