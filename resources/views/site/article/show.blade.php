@@ -9,21 +9,12 @@
 @endpush
 
 @section('content')
-<section class="LandingPage col-12">
-    <!-- start landing -->
-    <section class="landing col-12">
-        <div class="col-6">
-            <span class="title">
-                <h1>{{ $article->title }}</h1>
-            </span>
-        </div>
-    </section>
-</section>
+@include('site.layout.landing', ['title' => $article->title])
 
 
 
-<main class="container col-11">
-    <div class="recent col-11">
+<main class="container col-12 col-lg-11">
+    <div class="recent col-12">
         <div class="container col-12">
             <div class="row  col-12">
                 <div class="title2">
@@ -55,7 +46,7 @@
                         @include('site.layout.forms.like', ['icon' => 'fas fa-thumbs-down', 'type' => 'dislike'])
                     </div>
                 </div>
-                <div class="col-10   row-2s">
+                <div class="col-12 row-2s">
                     <div class="paragraph">
                         <p>{!! $article->content !!}</p>
                     </div>

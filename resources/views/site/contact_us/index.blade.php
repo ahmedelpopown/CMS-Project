@@ -3,7 +3,7 @@
 @section('title' , 'Contact Us')
 
 @push('contact-css')
-<link rel="stylesheet" href="{{ asset('site/style/css/contact/index.css') }}">
+<link rel="stylesheet" href="{{ asset('site/Style/css/contact/index.css') }}">
 @endpush
 
 @section('content')
@@ -11,20 +11,7 @@
 
 
 
-<section class="LandingPage col-12">
-    <!-- start landing -->
-    <section class="landing col-12">
-
-
-        <div class="col-6">
-            <span class="title">
-                <h1>Let's Connect
-                </h1>
-            </span>
-
-        </div>
-    </section>
-</section>
+@include('site.layout.landing', ['title' => "Let's Connect"])
 
 
 <!-- End landing -->

@@ -7,16 +7,8 @@
 @endpush
 
 @section('content')
-<section class="LandingPage col-12">
-    <section class="landing col-12">
-        <div class="col-6">
-            <span class="title">
-                <h1>Wishlist</h1>
-            </span>
-        </div>
-    </section>
-</section>
-<main class="container col-10">
+@include('site.layout.landing', ['title' => 'Wishlist'])
+<main class="container col-12 col-lg-10">
     <section class="contetn col-12">
         <div class="col-12   row-2s">
             @if ($wishlist->isEmpty())
@@ -36,14 +28,14 @@
                                 <form action="{{route('wishlist.destroy', $article->id)}}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="bg-light" style="margin-left: 190px;"><i class="fa-solid fa-bookmark"></i></button>
+                                    <button type="submit" class="bg-light ms-auto"><i class="fa-solid fa-bookmark"></i></button>
                                 </form>
                             </div>
                             <h5 class="card-title">{{$article->article->title}}</h5>
                         </div>
                     </a>
                     <div class="card-footer">
-                        <div class="img_name col-6">
+                        <div class="img_name col-auto">
                             <img src="{{FileHelper::authorimage($article->article->author->image)}}" class="card-img-top" alt="{{ $article->article->author->name }}">
                             <p>{{$article->article->author->name}}</p>
                         </div>

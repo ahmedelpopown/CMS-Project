@@ -1,64 +1,75 @@
+@php
+    // One source for the site menu: adding a link means adding a row here.
+    $navLinks = [
+        ['route' => 'home', 'label' => 'Home'],
+        ['route' => 'article.index', 'label' => 'Articles'],
+        ['route' => 'category.index', 'label' => 'Categories'],
+        ['route' => 'contact.index', 'label' => 'Contact-us'],
+        ['route' => 'wishlist.index', 'label' => 'Wishlist'],
+    ];
+
+    // Where "Dashboard" points depends on the signed in user's rule.
+    $dashboard = [
+        'author' => ['route' => 'Author.dashboard.index', 'label' => 'Dashboard'],
+        'admin' => ['route' => 'Admin.dashboard', 'label' => 'Dashboard'],
+        'manager' => ['route' => 'Admin.dashboard', 'label' => 'Dashboard'],
+    ];
+@endphp
+
 <!-- start Header -->
-<header class="col-12">
+<header class="site-header">
+    <a class="site-brand" href="{{ route('home') }}">{{ env('APP_NAME') }}</a>
 
+    <button class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+    </button>
 
-    <!-- start nav -->
-    <nav class="col-8">
+    <!-- form search -->
+    <form class="site-search" action="{{ route('article.index') }}" method="GET">
+        <input class="form-control" id="search" type="search" name="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+    </form>
+    <!-- end form search -->
 
-        <ul class="nav justify-content-end">
-            <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="{{route("home")}}">Home</a>
+    <nav class="site-nav" id="site-nav">
+        <ul class="site-nav__list">
+            @foreach ($navLinks as $link)
+            <li>
+                <a class="site-nav__link {{ request()->routeIs($link['route']) ? 'is-active' : '' }}" href="{{ route($link['route']) }}">{{ $link['label'] }}</a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('article.index') }}">Articles</a>
+            @endforeach
+
+            @if (Auth::user())
+            <li>
+                <a class="site-nav__link" href="{{ route($dashboard[Auth::user()->rule->name]['route'] ?? 'profile.edit') }}">{{ $dashboard[Auth::user()->rule->name]['label'] ?? 'Profile' }}</a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('category.index') }}">Categories</a>
+            <li>
+                <form class="site-nav__form" action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit">Logout</button>
+                </form>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('contact.index') }}">Contact-us</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('wishlist.index') }}">Wishlist</a>
-            </li>
-            <li class="nav-item">
-                <div class="d-flex">
-                    @if (Auth::user())
-                    @if (Auth::user()->rule->name == 'author')
-                    <a class="nav-link" href="{{ route('Author.dashboard.index') }}">Dashboard</a>
-                    @elseif (Auth::user()->rule->name == 'admin' || Auth::user()->rule->name == 'manager')
-                    <a class="nav-link" href="{{ route('Admin.dashboard') }}">Dashboard</a>
-                    @else
-                    <a class="nav-link" href="{{ route('profile.edit') }}">Profile</a>
-                    @endif
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="nav-link">Logout</button>
-                    </form>
-                </div>
-                @else
-                <a class="nav-link" href="{{ route('login.index') }}">Login</a>
-                <a class="nav-link" href="{{ route('register.index') }}">Register</a>
-                </div>
-                @endif
-            </li>
+            @else
+            <li><a class="site-nav__link" href="{{ route('login.index') }}">Login</a></li>
+            <li><a class="site-nav__link" href="{{ route('register.index') }}">Register</a></li>
+            @endif
         </ul>
     </nav>
-    <!-- end nav -->
-
-    <!-- start logo -->
-    <div class="logo col-4">
-        <a class="h1" href="{{route("home")}}" style="color: white;   display: block;">{{ env('APP_NAME') }}</a>
-        <!-- form search -->
-        <form class="d-flex" action="{{route('article.index')}}" method="GET">
-            <input class="form-control" id="search" type="search" name="search" placeholder="Search" aria-label="Search" style="height: 37px;">
-            <button class="btn btn-outline-success" id="searchbtn" type="submit" style="height: 37px;"><i class="fas fa-search"></i></button>
-        </form>
-        <!-- end form search -->
-    </div>
-    <!--end  logo -->
-
-
-
 </header>
 <!-- end Header -->
+
+<script>
+    (function () {
+        var toggle = document.querySelector('.site-nav-toggle');
+        var nav = document.getElementById('site-nav');
+
+        if (!toggle || !nav) {
+            return;
+        }
+
+        toggle.addEventListener('click', function () {
+            var open = nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    })();
+</script>

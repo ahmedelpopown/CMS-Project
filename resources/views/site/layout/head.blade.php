@@ -29,6 +29,9 @@
     @stack('custom-css')
     @stack('contact-css')
 
+    {{-- Shared responsive layer: loaded last so it can adjust every page style --}}
+    <link rel="stylesheet" href="{{asset('site/Style/css/responsive.css')}}" />
+
 
 
 

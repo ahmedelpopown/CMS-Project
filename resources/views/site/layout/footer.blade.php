@@ -1,9 +1,9 @@
 <footer class="footer col-12">
     <div class="container">
-        <div class="row col-6 ">
+        <div class="row col-12 col-lg-6">
 
 
-            <div class="col-md-10 t-center">
+            <div class="col-12 col-md-10 t-center">
                 <h5>Stay in Touch</h5>
                 <div class="input-group mb-3">
                     <input type="text" class="form-control" placeholder="Enter Your Email Address" aria-label="Recipient's username" aria-describedby="button-addon2">

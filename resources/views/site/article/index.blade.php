@@ -8,16 +8,8 @@
 @endpush
 
 @section('content')
-<section class="LandingPage col-12">
-    <section class="landing col-12">
-        <div class="col-6">
-            <span class="title">
-                <h1>Articles</h1>
-            </span>
-        </div>
-    </section>
-</section>
-<main class="container col-10">
+@include('site.layout.landing', ['title' => 'Articles'])
+<main class="container col-12 col-lg-10">
     <section class="contetn col-12">
         <div class="col-12   row-2s">
             @if ($articles->isEmpty())
@@ -40,7 +32,7 @@
                         </div>
                     </a>
                     <div class="card-footer">
-                        <div class="img_name col-6">
+                        <div class="img_name col-auto">
                             <img src="{{FileHelper::authorimage($Post->author->image)}}" class="card-img-top" alt="...">
                             <p>{{$Post->author->name}}</p>
                         </div>

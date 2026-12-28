@@ -1,0 +1,67 @@
+/*
+ * Shared responsive layer for the admin and author panels (AdminLTE 3).
+ *
+ * AdminLTE already collapses the sidebar on small screens; what it does not do
+ * is keep wide tables and long toolbars inside the viewport. One file fixes
+ * both panels because they use the same layout.
+ */
+
+/* Every table sits inside .card-body, so one rule makes all of them scroll
+ * sideways on a phone instead of breaking the page. */
+.card-body {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767.98px) {
+    .card-body > .table {
+        min-width: 40rem;
+    }
+
+    /* Toolbars (title + search box) stack instead of squeezing the title. */
+    .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .card-header .card-tools {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .card-header .card-tools .input-group {
+        width: 100% !important;
+    }
+
+    .content-header .breadcrumb {
+        float: none !important;
+        padding-left: 0;
+        background: transparent;
+    }
+
+    .brand-text {
+        display: inline-block;
+        max-width: 11rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    /* Page actions stay reachable on a narrow screen. */
+    .content .btn,
+    .content .btn-group {
+        margin-bottom: 0.25rem;
+    }
+
+    .main-footer {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .main-footer .float-right {
+        float: none !important;
+    }
+}

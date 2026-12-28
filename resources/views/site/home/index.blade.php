@@ -4,40 +4,30 @@
 
 @section('content')
 
-<section class="LandingPage col-12">
-    <!-- start landing -->
-
-    <section class="landing col-12">
-        <div class="col-6">
-            <span class="title">
-                <h1>Let's do it together.</h1>
-            </span>
-            <span class="subTitle">
-                <p>We travel the world in search of stories. Come along for the ride.</p>
-            </span>
-        </div>
-    </section>
-    <!-- End landing -->
+@include('site.layout.landing', [
+    'title' => "Let's do it together.",
+    'subTitle' => 'We travel the world in search of stories. Come along for the ride.',
+])
     <div class="categories col-12 ">
         <!-- sm 10 -->
-        <ul class="col-sm-10 col-lg-7">
+        <ul class="col-12 col-lg-7">
             @foreach ($categories as $category)
-            <button class="btn_2 col-12">
+            <button class="btn_2">
                 <a href="{{route('category.article', $category->id)}}">{{$category->name}}</a>
             </button>
             @endforeach
         </ul>
     </div>
 </section>
-<main class="col-12 container">
+<main class="container col-12">
 
     <div class="row col-12">
-        <span class="title_featured col-2">
+        <span class="title_featured col-12 col-md-auto">
             <h1>Most Viewed Article</h1>
         </span>
         <section class="featured">
             @foreach ($Most_viewed_article as $article)
-            <div class="post col-sm-12 col-md-5 ">
+            <div class="post col-12 col-md-6 col-lg-5">
                 <img src="{{FileHelper::articleimage($article->image) }}" alt="">
                 <div class="post_body col-12">
                     <span class="title_category col-3">
@@ -74,7 +64,7 @@
 
 
 
-    <div class="recent col-10">
+    <div class="recent col-12 col-lg-10">
 
         <div class="container col-12">
             <div class="row  col-12">
@@ -103,7 +93,7 @@
                                 </div>
                             </a>
                             <div class="card-footer">
-                                <div class="img_name col-6">
+                                <div class="img_name col-auto">
                                     <img src="{{FileHelper::authorimage($Post->author->image)}}" class="card-img-top" alt="...">
                                     <p>{{$Post->author->name}}</p>
                                 </div>
